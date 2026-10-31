@@ -28,7 +28,7 @@ export const siteConfig = {
     controller: 'Wallison Prado',
     controllerId: 'advogado inscrito na OAB/MT sob o nº 31.726',
     email: 'adv.wallisonprado@gmail.com',
-    lastUpdated: '23 de outubro de 2026',
+    lastUpdated: '31 de outubro de 2026',
   },
 
   // Ferramentas de análise: só carregam após o consentimento no aviso de cookies

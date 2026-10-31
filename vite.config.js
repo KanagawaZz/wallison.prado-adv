@@ -40,7 +40,7 @@ function seoFiles(siteUrl) {
 }
 
 // Injeta o script de monitoramento de tráfego no <head> somente se VITE_SMT_URL e
-// VITE_SMT_SITE_KEY estiverem definidas para o ambiente (hoje, só em .env.development).
+// VITE_SMT_SITE_KEY estiverem definidas no .env.
 function trafficMonitor(url, siteKey) {
   return {
     name: 'traffic-monitor',

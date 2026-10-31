@@ -60,6 +60,12 @@ document.querySelector('#privacy').innerHTML = `
       você. A empresa de hospedagem (<strong>Vercel</strong>) registra dados técnicos de acesso, como endereço IP
       e navegador, para segurança e funcionamento do site.
     </p>
+    <p>
+      O <strong>Pulso Digital</strong>, ferramenta de monitoramento deste site, registra visitas às páginas e
+      cliques nos botões de WhatsApp e de telefone, para medir quantos contatos a página gera. São enviados
+      apenas o tipo do evento e o endereço da página visitada, sem cookies e sem armazenar o seu endereço IP.
+      A ferramenta não lê o conteúdo das suas conversas.
+    </p>
 
     <h2>3. Para que os dados são usados e com qual base legal</h2>
     <ul>
@@ -74,6 +80,10 @@ document.querySelector('#privacy').innerHTML = `
       <li>
         <strong>Segurança e funcionamento do site</strong> (registros técnicos e Cloudflare): legítimo
         interesse (art. 7º, IX).
+      </li>
+      <li>
+        <strong>Medição de visitas e de cliques de contato</strong> (Pulso Digital): legítimo interesse
+        (art. 7º, IX).
       </li>
     </ul>
     <p>Os dados não são vendidos nem usados para outras finalidades.</p>
@@ -102,6 +112,7 @@ document.querySelector('#privacy').innerHTML = `
       <li>Google (Google Analytics);</li>
       <li>Microsoft (Microsoft Clarity);</li>
       <li>Cloudflare (estatísticas sem cookies);</li>
+      <li>Pulso Digital (monitoramento de visitas e de cliques de contato);</li>
       <li>Vercel (hospedagem do site);</li>
       <li>Meta (WhatsApp), quando você inicia uma conversa por esse canal.</li>
     </ul>
