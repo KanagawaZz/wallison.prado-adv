@@ -39,6 +39,30 @@ function seoFiles(siteUrl) {
   };
 }
 
+// Injeta o script de monitoramento de tráfego no <head> somente se VITE_SMT_URL e
+// VITE_SMT_SITE_KEY estiverem definidas para o ambiente (hoje, só em .env.development).
+function trafficMonitor(url, siteKey) {
+  return {
+    name: 'traffic-monitor',
+    transformIndexHtml() {
+      if (!url || !siteKey) return [];
+
+      return [
+        {
+          tag: 'script',
+          attrs: {
+            async: true,
+            src: `${url}/smt.js`,
+            'data-site-key': siteKey,
+            'data-endpoint': `${url}/api/v1/collect`,
+          },
+          injectTo: 'head',
+        },
+      ];
+    },
+  };
+}
+
 export default defineConfig(({ mode }) => {
   const env = loadEnv(mode, process.cwd());
   const siteUrl = (env.VITE_SITE_URL || '').replace(/\/$/, '');
@@ -48,7 +72,7 @@ export default defineConfig(({ mode }) => {
   }
 
   return {
-    plugins: [seoFiles(siteUrl)],
+    plugins: [seoFiles(siteUrl), trafficMonitor(env.VITE_SMT_URL, env.VITE_SMT_SITE_KEY)],
     build: {
       rollupOptions: {
         // Duas páginas: a landing e a Política de Privacidade (LGPD)
