@@ -65,7 +65,7 @@ function showBanner(analytics) {
   banner.setAttribute('aria-label', 'Aviso de cookies');
   banner.innerHTML = `
     <p class="cookie-banner-text">
-      Usamos cookies de análise (Google Analytics e Microsoft Clarity) para entender como a página é usada e melhorá-la.
+      Este site utiliza cookies de análise (Google Analytics e Microsoft Clarity) para entender como a página é usada e melhorá-la.
       Eles só são ativados com a sua autorização.
       <a href="${POLICY_URL}">Política de Privacidade</a>
     </p>

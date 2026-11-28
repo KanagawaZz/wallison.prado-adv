@@ -7,16 +7,16 @@ export function FinalCTA({ siteConfig }) {
         <div class="contact-card-box" data-reveal="fade-up">
           <div class="contact-header-content">
             <h2 class="contact-title">
-              Vamos conversar sobre a sua situação?
+              Solicite a análise do seu caso
             </h2>
             <p class="contact-subtitle">
-              Me conte o que está acontecendo. Na primeira conversa, explico o que a lei prevê para o seu caso e quais caminhos existem.
+              O atendimento inicial é feito pelo WhatsApp e tem por objetivo compreender a situação funcional e indicar o que a legislação prevê e os caminhos jurídicos cabíveis.
             </p>
 
             <div class="contact-trust-checklist desktop-only">
-              <span>✓ Primeira conversa sem compromisso</span>
+              <span>✓ Primeiro atendimento sem compromisso</span>
               <span>✓ WhatsApp e videochamada</span>
-              <span>✓ Assinatura pelo celular</span>
+              <span>✓ Assinatura eletrônica</span>
               <span>✓ Sigilo profissional</span>
             </div>
 

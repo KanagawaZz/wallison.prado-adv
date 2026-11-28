@@ -32,7 +32,7 @@ document.querySelector('#privacy').innerHTML = `
     </p>
 
     <h2>2. Quais dados são tratados</h2>
-    <h3>Dados que você nos envia</h3>
+    <h3>Dados fornecidos no contato</h3>
     <p>
       Ao conversar pelo WhatsApp ou por e-mail, você pode compartilhar nome, telefone, e-mail, cargo, órgão,
       um relato da sua situação e documentos funcionais (como contracheques e portarias). Esses dados são

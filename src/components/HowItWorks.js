@@ -10,7 +10,7 @@ export function HowItWorks({ steps }) {
             <span>COMO FUNCIONA</span>
           </div>
           <h2>
-            Do primeiro contato à assinatura, tudo pelo celular
+            Atendimento integralmente on-line, do primeiro contato à assinatura
           </h2>
         </div>
 

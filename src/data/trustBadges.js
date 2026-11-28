@@ -1,17 +1,17 @@
 export const trustBadges = [
   {
     icon: 'shield',
-    title: 'Foco no serviço público',
-    text: 'Minha atuação é voltada às questões de quem serve ao público: estatutos, carreiras e processos administrativos.',
+    title: 'Atuação no serviço público',
+    text: 'Direito Administrativo aplicado ao servidor: estatutos, carreiras e processos administrativos.',
   },
   {
     icon: 'chat',
-    title: 'Você fala com o advogado',
-    text: 'Quem lê e responde suas mensagens sou eu, do primeiro contato ao fim do caso.',
+    title: 'Atendimento direto com o advogado',
+    text: 'O caso é conduzido pessoalmente pelo advogado responsável, do primeiro contato à conclusão.',
   },
   {
     icon: 'mapPin',
-    title: 'De qualquer cidade do estado',
-    text: 'Documentos e procuração são assinados pelo celular, sem deslocamento.',
+    title: 'Atendimento em todo o estado',
+    text: 'Procuração e contrato com assinatura eletrônica, sem necessidade de deslocamento.',
   },
 ];

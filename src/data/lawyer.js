@@ -6,24 +6,24 @@ export const lawyer = {
   oabLink: 'https://cna.oab.org.br/',
   role: 'Advogado',
   state: 'MT',
-  bioParagraph1: 'Sou o Wallison Prado e atuo na defesa de servidores públicos em Mato Grosso, em situações que vão de um processo disciplinar inesperado a uma progressão que nunca saiu do papel.',
-  bioParagraph2: 'Sei que, para o servidor, buscar um direito costuma vir acompanhado de receio: da chefia, dos colegas, de complicar a carreira. Por isso, meu trabalho começa explicando com calma o que a lei prevê para o seu caso, quais caminhos existem e os riscos de cada um.',
+  bioParagraph1: 'Wallison Prado é advogado inscrito na OAB/MT sob o nº 31.726, com atuação em Direito Administrativo voltada a servidores públicos estaduais, municipais e federais em Mato Grosso.',
+  bioParagraph2: 'A atuação abrange a defesa em processos administrativos disciplinares e sindicâncias e a busca de direitos funcionais, como progressões, adicionais e licença-prêmio. Cada caso parte da análise da legislação e do estatuto aplicáveis ao cargo, com exposição objetiva dos caminhos jurídicos e dos riscos envolvidos.',
   values: [
-    { 
-      title: 'Leitura atenta do seu estatuto', 
-      desc: 'Cada órgão e cada município têm regras próprias. Analiso a legislação que se aplica a você antes de qualquer orientação.' 
+    {
+      title: 'Análise do estatuto aplicável',
+      desc: 'Cada ente e cada carreira possuem regras próprias. A orientação parte da legislação específica do cargo.'
     },
-    { 
-      title: 'Discrição', 
-      desc: 'Seu caso é tratado sob sigilo profissional. Nada é comunicado ao seu órgão sem a sua decisão.' 
+    {
+      title: 'Sigilo profissional',
+      desc: 'As informações do caso são protegidas pelo sigilo profissional. Nenhuma comunicação ao órgão é feita sem autorização do cliente.'
     },
-    { 
-      title: 'Atenção aos prazos', 
-      desc: 'Valores devidos pela Fazenda Pública prescrevem em 5 anos. Identificar isso cedo faz diferença no que ainda pode ser buscado.' 
+    {
+      title: 'Controle de prazos',
+      desc: 'Créditos contra a Fazenda Pública prescrevem em cinco anos (Decreto nº 20.910/1932). A análise inicial identifica o que ainda pode ser pleiteado.'
     },
-    { 
-      title: 'Linguagem clara', 
-      desc: 'Explico cada etapa sem juridiquês, para você decidir com segurança.' 
+    {
+      title: 'Comunicação objetiva',
+      desc: 'Cada etapa do caso é informada com clareza, para decisões fundamentadas.'
     },
   ],
 };

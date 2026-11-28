@@ -1,17 +1,17 @@
 export const steps = [
   {
     number: '01',
-    title: 'Você me chama no WhatsApp',
-    description: 'Conte em poucas palavras o seu cargo, o órgão e o que está acontecendo.',
+    title: 'Contato inicial',
+    description: 'Pelo WhatsApp, informe o cargo, o órgão de lotação e um breve relato da situação.',
   },
   {
     number: '02',
-    title: 'Analiso seus documentos',
-    description: 'Contracheques, portarias e ficha funcional mostram o que a lei prevê e o que pode ter ficado para trás. Explico o que encontrei com franqueza, inclusive quando não há o que fazer.',
+    title: 'Análise documental',
+    description: 'Contracheques, portarias e ficha funcional são examinados à luz da legislação aplicável. A análise aponta os caminhos possíveis e os riscos, inclusive quando não há medida cabível.',
   },
   {
     number: '03',
-    title: 'Você decide como seguir',
-    description: 'Se fizer sentido seguir, procuração e contrato são assinados pelo celular, e informo cada andamento relevante.',
+    title: 'Formalização',
+    description: 'Havendo interesse em prosseguir, procuração e contrato são assinados eletronicamente, e cada andamento relevante é comunicado ao cliente.',
   },
 ];

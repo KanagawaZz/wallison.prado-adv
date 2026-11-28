@@ -2,31 +2,31 @@ export const faq = [
   {
     question: 'Meu órgão ou minha chefia vai saber que procurei um advogado?',
     answer:
-      'Não. A conversa e a análise de documentos são protegidas pelo sigilo profissional. Nada é comunicado ao seu órgão sem a sua decisão.',
+      'Não. O atendimento e a análise de documentos são protegidos pelo sigilo profissional, previsto no Estatuto da Advocacia e no Código de Ética da OAB. Nenhuma informação é levada ao órgão sem autorização do cliente.',
   },
   {
     question: 'Posso sofrer retaliação por entrar com uma ação?',
     answer:
-      'A ação é proposta contra o ente público (Estado, município ou União), e não contra a sua chefia. A lei proíbe perseguição pelo exercício de um direito, e, se ela ocorrer, também pode ser questionada.',
+      'A ação é proposta contra o ente público (Estado, município ou União), e não contra a chefia imediata. A lei veda a perseguição pelo exercício de um direito, e eventual retaliação também pode ser questionada.',
   },
   {
-    question: 'Preciso ir até um escritório?',
+    question: 'É necessário comparecer a um escritório?',
     answer:
-      'Não. O atendimento é por WhatsApp e videochamada, e os documentos são assinados eletronicamente, de qualquer cidade de Mato Grosso.',
+      'Não. O atendimento é feito por WhatsApp e videochamada, e os documentos são assinados eletronicamente, de qualquer cidade de Mato Grosso.',
   },
   {
-    question: 'Como é a primeira conversa?',
+    question: 'Como funciona o primeiro atendimento?',
     answer:
-      'Nela, entendo a sua situação e explico, com franqueza, os caminhos possíveis e os riscos de cada um. Se houver uma atuação a seguir, todas as condições são apresentadas por escrito antes de qualquer compromisso.',
+      'No primeiro atendimento, a situação funcional é analisada e são apresentados os caminhos jurídicos possíveis e os riscos de cada um. Havendo atuação, todas as condições são formalizadas por escrito antes de qualquer compromisso.',
   },
   {
     question: 'Quais documentos devo separar?',
     answer:
-      'Normalmente, contracheques recentes, portarias, a ficha funcional e qualquer notificação recebida. Se faltar algo, oriento como solicitar ao seu órgão.',
+      'Em geral, contracheques recentes, portarias, ficha funcional e eventuais notificações recebidas. Documentos ausentes podem ser requeridos ao órgão, com a devida orientação.',
   },
   {
-    question: 'Ainda dá tempo de buscar um direito antigo?',
+    question: 'Ainda é possível buscar um direito antigo?',
     answer:
-      'Em regra, valores devidos pela Fazenda Pública podem ser cobrados referentes aos últimos 5 anos. Quanto antes a situação for analisada, mais claro fica o que ainda pode ser buscado.',
+      'Em regra, créditos contra a Fazenda Pública prescrevem em cinco anos (Decreto nº 20.910/1932). Quanto antes a situação for analisada, mais precisa é a definição do que ainda pode ser pleiteado.',
   },
 ];

@@ -39,7 +39,7 @@ export function FAQ({ faq, siteConfig }) {
         <div class="faq-support-box" data-reveal="fade-up">
           <div class="support-text">
             <strong>Conteúdo sobre direitos do servidor</strong>
-            <p>No Instagram, explico mudanças na legislação e decisões que afetam servidores de Mato Grosso.</p>
+            <p>No Instagram, são publicadas análises de mudanças na legislação e de decisões que afetam servidores de Mato Grosso.</p>
           </div>
           <a href="${siteConfig.instagram}" target="_blank" rel="noopener noreferrer" class="button button-instagram">
             ${Icon({ name: 'instagram', size: 18 })}

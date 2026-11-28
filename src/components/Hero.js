@@ -39,7 +39,7 @@ export function Hero({ lawyer, siteConfig }) {
             </h1>
 
             <p class="hero-lead" id="heroLeadText">
-              Oriento e defendo servidores estaduais, municipais e federais em processos disciplinares, progressões, adicionais e licença-prêmio, com atendimento pelo WhatsApp, sem precisar sair de casa.
+              Consultoria e defesa de servidores estaduais, municipais e federais em processos disciplinares, progressões, adicionais e licença-prêmio. Atendimento remoto por WhatsApp e videochamada.
             </p>
 
             <div class="hero-actions" id="heroActionButtons">

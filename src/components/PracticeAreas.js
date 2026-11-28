@@ -9,10 +9,10 @@ export function PracticeAreas({ practiceAreas, siteConfig }) {
             ÁREAS DE ATUAÇÃO
           </span>
           <h2 class="section-title" data-reveal="title">
-            As situações que mais chegam até mim
+            Principais demandas do servidor público
           </h2>
           <p class="section-subheading" data-reveal="paragraph">
-            Se o seu caso for diferente destes, vale conversar mesmo assim.
+            Outras questões funcionais também podem ser submetidas à análise.
           </p>
         </div>
 
@@ -49,9 +49,9 @@ export function PracticeAreas({ practiceAreas, siteConfig }) {
                       target="_blank" 
                       rel="noopener noreferrer" 
                       class="practice-card-link"
-                      title="Conversar sobre ${area.title}"
+                      title="Solicitar atendimento sobre ${area.title}"
                     >
-                      <span>Conversar sobre isso &rarr;</span>
+                      <span>Solicitar atendimento &rarr;</span>
                     </a>
                   </div>
                 </article>

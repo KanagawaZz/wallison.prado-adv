@@ -49,17 +49,13 @@ export function About({ lawyer, siteConfig }) {
             <div class="about-header-meta">
               <span class="eyebrow-chip" data-reveal="label">SOBRE</span>
               <h2 class="about-title" data-reveal="title">
-                Quem serve ao público também precisa de quem o defenda.
+                Atuação técnica na defesa do servidor público.
               </h2>
             </div>
 
             <div class="about-paragraphs" data-reveal="paragraph">
-              <p>
-                Sou o Wallison Prado e atuo na defesa de servidores públicos em Mato Grosso, em situações que vão de um processo disciplinar inesperado a uma progressão que nunca saiu do papel.
-              </p>
-              <p>
-                Sei que, para o servidor, buscar um direito costuma vir acompanhado de receio: da chefia, dos colegas, de complicar a carreira. Por isso, meu trabalho começa explicando com calma o que a lei prevê para o seu caso, quais caminhos existem e os riscos de cada um.
-              </p>
+              <p>${lawyer.bioParagraph1}</p>
+              <p>${lawyer.bioParagraph2}</p>
             </div>
 
             <div class="about-actions-row">
