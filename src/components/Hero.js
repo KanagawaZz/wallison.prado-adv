@@ -158,11 +158,11 @@ export function Hero({ lawyer, siteConfig }) {
                 <div class="hero-frame-glass-sheen" aria-hidden="true"></div>
 
                 <img 
-                  src="/images/wallison-prado.jpg" 
+                  src="/images/wallison-prado-hero.jpg"
                   alt="Dr. Wallison Prado, advogado"
                   class="hero-portrait-image"
-                  width="440"
-                  height="500"
+                  width="860"
+                  height="1000"
                   loading="eager"
                 />
                 
