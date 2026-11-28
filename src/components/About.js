@@ -20,15 +20,15 @@ export function About({ lawyer, siteConfig }) {
               
               <!-- Moldura Principal -->
               <div class="about-photo-wrapper">
-                <!-- WebP (~46 KB) com PNG de fallback; display: contents mantém o layout da moldura -->
+                <!-- WebP (~46 KB) com JPG de fallback; display: contents mantém o layout da moldura -->
                 <picture style="display: contents;">
-                  <source srcset="/images/themis.webp" type="image/webp" />
+                  <source srcset="/images/wallison-prado-sobre.webp" type="image/webp" />
                   <img
-                    src="/images/themis.png"
-                    alt="Escultura da Deusa da Justiça (Themis) com balança e espada"
+                    src="/images/wallison-prado-sobre.jpg"
+                    alt="Dr. Wallison Prado, advogado, sentado de terno"
                     class="about-portrait-img desktop-only"
-                    width="440"
-                    height="480"
+                    width="840"
+                    height="884"
                     loading="lazy"
                   />
                 </picture>
