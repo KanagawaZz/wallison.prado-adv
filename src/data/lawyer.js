@@ -19,7 +19,7 @@ export const lawyer = {
     },
     {
       title: 'Controle de prazos',
-      desc: 'Créditos contra a Fazenda Pública prescrevem em cinco anos (Decreto nº 20.910/1932). A análise inicial identifica o que ainda pode ser pleiteado.'
+      desc: 'Em regra, créditos contra a Fazenda Pública prescrevem em cinco anos (Decreto nº 20.910/1932). A contagem do prazo é verificada na análise de cada caso.'
     },
     {
       title: 'Comunicação objetiva',

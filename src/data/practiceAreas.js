@@ -5,7 +5,7 @@ export const practiceAreas = [
     tag: 'Processo Disciplinar',
     title: 'PAD, Sindicâncias e Defesa Funcional',
     subtitle: 'Para servidores notificados de processo disciplinar ou sindicância.',
-    description: 'Defesa técnica do servidor desde a notificação do PAD ou da sindicância até a fase recursal, com observância do contraditório e da ampla defesa em cada etapa.',
+    description: 'Defesa técnica do servidor em processo administrativo disciplinar (PAD) e sindicância, desde a notificação até a fase recursal, com observância do contraditório e da ampla defesa em cada etapa.',
     spheres: ['Estadual (MT)', 'Municipal', 'Federal'],
   },
   {
@@ -44,7 +44,7 @@ export const practiceAreas = [
     tag: 'Segurança Funcional',
     title: 'Proteção contra retaliação',
     subtitle: 'Para servidores que temem represálias ao buscar seus direitos.',
-    description: 'Orientação sobre as garantias legais do servidor que busca seus direitos. A ação é proposta contra o ente público, e não contra a chefia imediata, e a lei veda atos de retaliação.',
+    description: 'Orientação sobre as garantias legais do servidor que busca seus direitos. A ação é proposta contra o ente público, e não contra a chefia imediata, e o ato praticado com finalidade de retaliação pode ser questionado nas vias administrativa e judicial.',
     spheres: ['Estadual (MT)', 'Municipal', 'Federal'],
   },
   {

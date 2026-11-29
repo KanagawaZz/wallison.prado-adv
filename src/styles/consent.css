@@ -90,21 +90,35 @@
   }
 }
 
+/* Folga reservada enquanto o aviso está aberto (valor calculado em consent.js) */
+body.has-cookie-banner {
+  padding-bottom: var(--cookie-banner-space, 0px);
+}
+
+body.has-cookie-banner .floating-whatsapp-container {
+  bottom: calc(var(--cookie-banner-space, 0px) + 12px);
+}
+
 @media (max-width: 768px) {
   .cookie-banner {
-    bottom: calc(12px + env(safe-area-inset-bottom, 0px));
+    bottom: calc(8px + env(safe-area-inset-bottom, 0px));
+    width: calc(100% - 16px);
     flex-direction: column;
     align-items: stretch;
-    gap: 12px;
-    padding: 14px 16px;
+    gap: 8px;
+    padding: 10px 12px;
   }
 
-  .cookie-banner-text {
-    font-size: 0.82rem;
+  /* Seletor mais forte que o "p { font-size: 16px !important }" do mobile */
+  .cookie-banner .cookie-banner-text {
+    font-size: 0.8rem !important;
+    line-height: 1.45 !important;
   }
 
   .cookie-btn {
     flex: 1;
+    min-height: 38px;
+    font-size: 0.85rem;
   }
 }
 

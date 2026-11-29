@@ -32,12 +32,12 @@ export function About({ lawyer, siteConfig }) {
                     loading="lazy"
                   />
                 </picture>
-                <img 
-                  src="/images/wallison-prado.jpg" 
+                <img
+                  src="/images/wallison-prado-avatar.jpg"
                   alt="Dr. Wallison Prado, advogado"
                   class="about-portrait-img mobile-only about-mobile-avatar"
-                  width="140"
-                  height="160"
+                  width="320"
+                  height="320"
                   loading="lazy"
                 />
               </div>
@@ -78,7 +78,6 @@ export function About({ lawyer, siteConfig }) {
                       <div class="card-icon-emblem">
                         ${Icon({ name: valueIcons[idx] || 'check', size: 18 })}
                       </div>
-                      <span class="card-pillar-number">0${idx + 1}</span>
                     </div>
                     <h3 class="card-framed-title">${val.title}</h3>
                     <p class="card-framed-desc">${val.desc}</p>

@@ -19,7 +19,11 @@ export function Header({ navigation, siteConfig, lawyer }) {
             ${navigation
               .map(
                 (item) => `
-                  <a href="${item.href}" class="nav-link">${item.label}</a>
+                  <a href="${item.href}" class="nav-link">${
+                    item.shortLabel
+                      ? `<span class="nav-label-full">${item.label}</span><span class="nav-label-short">${item.shortLabel}</span>`
+                      : item.label
+                  }</a>
                 `
               )
               .join('')}

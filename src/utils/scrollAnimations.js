@@ -5,28 +5,23 @@
 export function initScrollAnimations() {
   const isReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  // 1. IntersectionObserver para elementos de revelação bidirecionais (rolagem de cima pra baixo e de baixo pra cima)
+  // 1. IntersectionObserver: cada elemento é revelado uma única vez (não re-anima ao voltar a rolagem)
   const revealTargets = document.querySelectorAll('[data-reveal], [data-reveal-card], .stagger-container');
 
   if ('IntersectionObserver' in window && !isReducedMotion) {
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add('is-visible');
-            entry.target.addEventListener(
-              'transitionend',
-              () => {
-                entry.target.style.willChange = 'auto';
-              },
-              { once: true }
-            );
-          } else {
-            // Quando o elemento sai completamente da tela (seja rolando para baixo ou para cima),
-            // removemos is-visible para que ele re-anime suavemente ao retornar
-            entry.target.classList.remove('is-visible');
-            entry.target.style.willChange = 'opacity, transform, filter';
-          }
+          if (!entry.isIntersecting) return;
+          entry.target.classList.add('is-visible');
+          observer.unobserve(entry.target);
+          entry.target.addEventListener(
+            'transitionend',
+            () => {
+              entry.target.style.willChange = 'auto';
+            },
+            { once: true }
+          );
         });
       },
       {
@@ -70,7 +65,8 @@ export function initScrollAnimations() {
   // 4. Controle de Visibilidade do Botão Flutuante / Barra Fixa de WhatsApp
   const floatingWhatsapp = document.querySelector('#floatingWhatsapp');
   const heroBtn = document.querySelector('#heroWhatsappCta');
-  const finalCta = document.querySelector('#contato');
+  // Some no contato e no rodapé: lá o WhatsApp já está na tela e o botão cobriria links
+  const contactAreas = [document.querySelector('#contato'), document.querySelector('#rodape')].filter(Boolean);
 
   if (floatingWhatsapp) {
     const checkFloatingVisibility = () => {
@@ -82,13 +78,10 @@ export function initScrollAnimations() {
         heroBtnPassed = window.scrollY > 400;
       }
 
-      let nearFinalCta = false;
-      if (finalCta) {
-        const ctaRect = finalCta.getBoundingClientRect();
-        if (ctaRect.top < window.innerHeight && ctaRect.bottom > 0) {
-          nearFinalCta = true;
-        }
-      }
+      const nearFinalCta = contactAreas.some((area) => {
+        const rect = area.getBoundingClientRect();
+        return rect.top < window.innerHeight && rect.bottom > 0;
+      });
 
       if (heroBtnPassed && !nearFinalCta) {
         floatingWhatsapp.classList.add('is-visible');
@@ -150,11 +143,9 @@ export function initAboutLight() {
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            aboutSection.classList.add('about-light-active');
-          } else {
-            aboutSection.classList.remove('about-light-active');
-          }
+          if (!entry.isIntersecting) return;
+          aboutSection.classList.add('about-light-active');
+          observer.unobserve(aboutSection);
         });
       },
       { threshold: 0.15 }

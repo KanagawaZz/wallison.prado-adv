@@ -19,7 +19,6 @@ export function PracticeAreas({ practiceAreas, siteConfig }) {
         <div class="practice-cards-grid">
           ${practiceAreas
             .map((area, index) => {
-              const numberStr = String(index + 1).padStart(2, '0');
               const colPos = index % 3 === 0 ? 'left' : index % 3 === 1 ? 'center' : 'right';
               const rowIndex = Math.floor(index / 3);
 
@@ -30,7 +29,6 @@ export function PracticeAreas({ practiceAreas, siteConfig }) {
                   style="--card-row-delay: ${rowIndex * 0.12 + (index % 3) * 0.08}s;"
                 >
                   <div class="practice-card-header">
-                    <span class="practice-card-number">${numberStr}</span>
                     <span class="practice-card-label">${area.tag}</span>
                   </div>
 

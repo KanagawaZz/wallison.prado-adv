@@ -50,6 +50,16 @@ if (losangoParam === '2') {
   losangoWrapper?.classList.add('option-2');
 }
 
+// O filme do hero sobe por trás do header: expõe a altura real dele (que muda com a
+// largura da tela, quando o menu vai para uma segunda linha) como --header-h
+const siteHeader = document.querySelector('.site-header');
+if (siteHeader) {
+  const syncHeaderHeight = () =>
+    document.documentElement.style.setProperty('--header-h', `${siteHeader.offsetHeight}px`);
+  syncHeaderHeight();
+  if ('ResizeObserver' in window) new ResizeObserver(syncHeaderHeight).observe(siteHeader);
+}
+
 // Inicialização orquestrada
 initHeroTimeline();
 initScrollAnimations();

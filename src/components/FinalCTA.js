@@ -14,7 +14,7 @@ export function FinalCTA({ siteConfig }) {
             </p>
 
             <div class="contact-trust-checklist desktop-only">
-              <span>✓ Primeiro atendimento sem compromisso</span>
+              <span>✓ Condições formalizadas por escrito</span>
               <span>✓ WhatsApp e videochamada</span>
               <span>✓ Assinatura eletrônica</span>
               <span>✓ Sigilo profissional</span>

@@ -2,12 +2,12 @@ export const faq = [
   {
     question: 'Meu órgão ou minha chefia vai saber que procurei um advogado?',
     answer:
-      'Não. O atendimento e a análise de documentos são protegidos pelo sigilo profissional, previsto no Estatuto da Advocacia e no Código de Ética da OAB. Nenhuma informação é levada ao órgão sem autorização do cliente.',
+      'A consulta e a análise de documentos são protegidas pelo sigilo profissional, previsto no Estatuto da Advocacia e no Código de Ética da OAB, e nenhuma informação é levada ao órgão sem autorização do cliente. Se houver requerimento administrativo ou ação judicial, o ente público é parte no procedimento e toma ciência do pedido; os processos judiciais são, em regra, públicos.',
   },
   {
     question: 'Posso sofrer retaliação por entrar com uma ação?',
     answer:
-      'A ação é proposta contra o ente público (Estado, município ou União), e não contra a chefia imediata. A lei veda a perseguição pelo exercício de um direito, e eventual retaliação também pode ser questionada.',
+      'A ação é proposta contra o ente público (Estado, município ou União), e não contra a chefia imediata. Os atos administrativos devem observar a impessoalidade e a moralidade (art. 37 da Constituição Federal), e o ato praticado com finalidade de retaliação pode ser questionado nas vias administrativa e judicial.',
   },
   {
     question: 'É necessário comparecer a um escritório?',
@@ -17,7 +17,7 @@ export const faq = [
   {
     question: 'Como funciona o primeiro atendimento?',
     answer:
-      'No primeiro atendimento, a situação funcional é analisada e são apresentados os caminhos jurídicos possíveis e os riscos de cada um. Havendo atuação, todas as condições são formalizadas por escrito antes de qualquer compromisso.',
+      'No primeiro atendimento, a situação funcional é analisada e são apresentados os caminhos jurídicos possíveis e os riscos de cada um. Havendo contratação, as condições são formalizadas por escrito antes do início da atuação.',
   },
   {
     question: 'Quais documentos devo separar?',

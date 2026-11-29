@@ -74,6 +74,24 @@ button {
   }
 }
 
+/* Rótulo curto do menu: só aparece no celular (responsive.css) */
+.nav-label-short {
+  display: none;
+}
+
+/* Texto só para leitores de tela (ex.: título de seção que mantém a hierarquia H1 → H2 → H3) */
+.visually-hidden {
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  padding: 0 !important;
+  margin: -1px !important;
+  overflow: hidden !important;
+  clip: rect(0, 0, 0, 0) !important;
+  white-space: nowrap !important;
+  border: 0 !important;
+}
+
 /* ==========================================================================
    TIPOGRAFIA & CONTRASTE WCAG AA (REGRA 4)
    - Cormorant Garamond: APENAS em títulos >= 24px (500 nos grandes, 600 nos médios)
@@ -475,7 +493,9 @@ p {
 /* Filme de identidade de fundo (abertura em tela cheia → fundo do conteúdo) */
 .hero-video-layer {
   position: absolute;
-  inset: -72px 0 0; /* sobe por trás do header transparente: filme em tela cheia */
+  /* sobe por trás do header transparente: filme em tela cheia
+     (--header-h = altura real do header, medida em main.js; muda quando o menu quebra em 2 linhas) */
+  inset: calc(-1 * var(--header-h, 72px)) 0 0;
   z-index: 0;
   overflow: hidden;
   pointer-events: none;
@@ -860,43 +880,6 @@ p {
   transition: transform 0.4s var(--ease-standard), box-shadow 0.4s var(--ease-standard), border-color 0.4s var(--ease-standard);
 }
 
-/* Moldura Interna Fina em Linhas Nobres de Joalheria (Passe-partout) */
-.hero-frame-inner-border {
-  position: absolute;
-  inset: 10px;
-  border: 1px solid rgba(244, 239, 230, 0.42);
-  border-radius: 9px;
-  pointer-events: none;
-  z-index: 6;
-  box-shadow: inset 0 0 14px rgba(244, 239, 230, 0.08);
-  transition: border-color 0.4s var(--ease-standard), box-shadow 0.4s var(--ease-standard);
-}
-
-.hero-portrait-card:hover .hero-frame-inner-border {
-  border-color: rgba(250, 247, 240, 0.8);
-  box-shadow: inset 0 0 18px rgba(244, 239, 230, 0.16);
-}
-
-/* Reflexo Acetinado Superior de Cristal */
-.hero-frame-glass-sheen {
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(
-    135deg,
-    rgba(250, 247, 240, 0.14) 0%,
-    rgba(244, 239, 230, 0.05) 28%,
-    rgba(255, 255, 255, 0.01) 45%,
-    transparent 65%
-  );
-  pointer-events: none;
-  z-index: 5;
-  transition: opacity 0.5s ease;
-}
-
-.hero-portrait-card:hover .hero-frame-glass-sheen {
-  opacity: 0.85;
-}
-
 /* Feixe de luz móvel percorrendo as linhas do losango (Hero) */
 .losango-light-path {
   fill: none;
@@ -910,14 +893,15 @@ p {
   pointer-events: none;
 }
 
-.losango-light-path.outer {
-  animation: losango-beam-loop 7.4s cubic-bezier(0.45, 0, 0.55, 1) infinite;
-  animation-delay: 2.2s;
+/* Uma única passagem, depois que o losango termina de ser desenhado (antes repetia sem parar) */
+.hero-intro-running .losango-light-path.outer,
+.hero-stage-ready .losango-light-path.outer {
+  animation: losango-beam-loop 7.4s cubic-bezier(0.45, 0, 0.55, 1) 3.2s 1;
 }
 
-.losango-light-path.inner {
-  animation: losango-beam-loop 7.4s cubic-bezier(0.45, 0, 0.55, 1) infinite;
-  animation-delay: 2.6s; /* 0.4s depois do contorno externo */
+.hero-intro-running .losango-light-path.inner,
+.hero-stage-ready .losango-light-path.inner {
+  animation: losango-beam-loop 7.4s cubic-bezier(0.45, 0, 0.55, 1) 3.6s 1; /* 0.4s depois do externo */
 }
 
 @keyframes losango-beam-loop {
@@ -969,69 +953,6 @@ p {
 
 .hero-portrait-card:hover .hero-portrait-image {
   transform: scale(1.03);
-}
-
-/* Selo de Assinatura Monograma WP sobreposto elegantemente */
-.hero-portrait-seal {
-  position: absolute;
-  bottom: 14px;
-  right: 14px;
-  background: rgba(11, 27, 51, 0.94);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
-  border: 1px solid rgba(244, 239, 230, 0.4);
-  border-radius: 8px;
-  padding: 7px 12px;
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.65), 0 0 15px rgba(244, 239, 230, 0.15);
-  z-index: 8;
-  transition: border-color 0.3s ease, box-shadow 0.3s ease;
-}
-
-.hero-portrait-card:hover .hero-portrait-seal {
-  border-color: rgba(250, 247, 240, 0.75);
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.75), 0 0 20px rgba(244, 239, 230, 0.25);
-}
-
-.seal-wp {
-  font-family: var(--font-display);
-  font-size: 15px;
-  font-weight: 700;
-  color: var(--color-accent);
-  background: var(--gold-metallic-gradient);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
-  line-height: 1;
-  letter-spacing: 0.05em;
-  filter: drop-shadow(0 0 6px rgba(220, 164, 44, 0.55));
-}
-
-.seal-meta {
-  display: flex;
-  flex-direction: column;
-}
-
-.seal-meta strong {
-  font-family: var(--font-body);
-  font-size: 11px;
-  font-weight: 600;
-  color: #FFFFFF;
-  line-height: 1.1;
-}
-
-.seal-meta small {
-  font-family: var(--font-body);
-  font-size: 9px;
-  color: var(--color-accent);
-  background: var(--gold-metallic-gradient);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
-  letter-spacing: 0.05em;
-  font-weight: 600;
 }
 
 /* Caixa com nome para abertura cinematográfica */

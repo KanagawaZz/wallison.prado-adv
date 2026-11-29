@@ -154,10 +154,7 @@ export function Hero({ lawyer, siteConfig }) {
 
               <!-- Retrato do Dr. Wallison Prado com Iluminação de Cinema -->
               <div class="hero-portrait-card" id="heroPortraitCard">
-                <div class="hero-frame-inner-border" aria-hidden="true"></div>
-                <div class="hero-frame-glass-sheen" aria-hidden="true"></div>
-
-                <img 
+                <img
                   src="/images/wallison-prado-hero.jpg"
                   alt="Dr. Wallison Prado, advogado"
                   class="hero-portrait-image"
@@ -165,15 +162,6 @@ export function Hero({ lawyer, siteConfig }) {
                   height="1000"
                   loading="eager"
                 />
-                
-                <!-- Selo de Assinatura Monograma WP -->
-                <div class="hero-portrait-seal desktop-only">
-                  <span class="seal-wp">WP</span>
-                  <div class="seal-meta">
-                    <strong>Dr. Wallison Prado</strong>
-                    <small>OAB/MT 31.726</small>
-                  </div>
-                </div>
               </div>
 
               <!-- Nome da abertura -->

@@ -45,6 +45,7 @@
     flex-wrap: wrap;
     padding-block: 0.85rem;
     min-height: auto;
+    row-gap: 0; /* o gap de 1.5rem é para itens lado a lado, não entre a marca e a linha do menu */
   }
 
   .nav-container {
@@ -100,13 +101,13 @@
   }
 
   .hero-section {
-    padding-block: 3.5rem 4rem;
+    padding-block: 2rem 4rem;
   }
 
   .hero-grid {
     grid-template-columns: 1fr;
     text-align: center;
-    gap: 2.5rem;
+    gap: 1.5rem;
   }
 
   .hero-lead {
@@ -122,9 +123,15 @@
     justify-content: center;
   }
 
+  /* Layout empilhado: retrato centralizado e menor, para o botão caber na primeira tela */
   .hero-visual-col {
     order: -1;
-    margin-bottom: 1.5rem;
+    justify-content: center;
+  }
+
+  .hero-stage-composition {
+    max-width: 200px;
+    margin-inline: auto;
   }
 
   .steps-grid {
@@ -279,10 +286,42 @@
 
   .brand-oab {
     font-size: 0.65rem;
+    letter-spacing: 0.06em; /* cabe em 1 linha a partir de ~340px */
   }
 
+  /* Atalhos de navegação: linha compacta e rolável abaixo da marca
+     (o "Início" sai porque o visitante já está no topo) */
   .nav-container {
-    display: none !important;
+    margin-top: 0.3rem;
+    padding-top: 0.4rem;
+  }
+
+  .main-nav {
+    gap: 0.35rem;
+    padding-bottom: 0.1rem;
+    padding-right: 1rem;
+  }
+
+  .nav-container::after {
+    width: 16px;
+  }
+
+  .main-nav .nav-link {
+    padding: 0.3rem 0.65rem;
+    font-size: 0.78rem;
+  }
+
+  .main-nav .nav-link[href="#inicio"] {
+    display: none;
+  }
+
+  /* Rótulo curto ("Atuação") para os 4 atalhos caberem numa linha */
+  .main-nav .nav-label-full {
+    display: none;
+  }
+
+  .main-nav .nav-label-short {
+    display: inline;
   }
 
   /* ========================================================================
@@ -340,12 +379,6 @@
       0 12px 28px -6px rgba(0, 0, 0, 0.85);
   }
 
-  .hero-frame-inner-border {
-    inset: 5px;
-    border-radius: 8px;
-    border: 1px solid rgba(244, 239, 230, 0.35);
-  }
-
   .hero-losango-wrapper {
     position: absolute;
     inset: 0;
@@ -379,7 +412,7 @@
 
   /* Conteúdo centralizado no mobile: véu uniforme sobre o filme */
   .hero-video-layer {
-    top: -52px; /* altura do header mobile */
+    top: calc(-1 * var(--header-h, 52px)); /* altura real do header mobile (main.js) */
   }
 
   .hero-video-overlay {
@@ -423,10 +456,10 @@
 
   /* Uma linha sobre o que faz (máx. 60 caracteres) */
   .hero-title {
-    font-size: 1.05rem !important; /* ~17px */
-    font-weight: 500;
-    line-height: 1.3 !important;
-    color: #E2EAF4;
+    font-size: 1.35rem !important; /* ~22px: a proposta pesa mais que o nome logo acima */
+    font-weight: 600;
+    line-height: 1.25 !important;
+    color: #FFFFFF;
     margin: 0 0 2px !important;
     letter-spacing: -0.01em;
     max-width: 320px;
@@ -925,6 +958,28 @@
     color: #C9D1DE;
   }
 
+  /* Caixa do Instagram compacta (no tablet ela tem 2rem de respiro e ocupava ~330px aqui) */
+  .faq-support-box {
+    margin-top: 12px;
+    padding: 14px 16px;
+    gap: 10px;
+    border-radius: 8px;
+  }
+
+  .support-text strong {
+    font-size: 1rem;
+  }
+
+  .faq-support-box .support-text p {
+    font-size: 14px !important;
+    line-height: 1.45 !important;
+  }
+
+  .faq-support-box .button {
+    width: 100%;
+    min-height: 44px;
+  }
+
   /* ========================================================================
      6. CTA FINAL + RODAPÉ ENXUTO (REGRA 2)
      ======================================================================== */
@@ -994,7 +1049,8 @@
 
   /* Rodapé Enxuto Mobile */
   .site-footer {
-    padding-block: 20px calc(20px + 64px);
+    /* O botão flutuante some no rodapé: não precisa mais da folga de 64px */
+    padding-block: 20px calc(20px + env(safe-area-inset-bottom, 0px));
     border-top: 1px solid rgba(255, 255, 255, 0.08);
   }
 

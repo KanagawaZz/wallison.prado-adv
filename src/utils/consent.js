@@ -50,12 +50,44 @@ function loadAnalytics({ googleAnalyticsId, clarityId }) {
   }
 }
 
-function hideBanner() {
-  document.querySelector('#cookieBanner')?.remove();
+// Link que reabriu o aviso: recebe o foco de volta quando ele fecha (navegação por teclado)
+let bannerOpener = null;
+let bannerResizeObserver = null;
+
+// Enquanto o aviso está aberto, a página ganha folga no fim (padding no body) e o botão
+// flutuante sobe acima dele: nenhum link ou botão fica escondido atrás do aviso
+function reserveBannerSpace(banner) {
+  const update = () => {
+    const bottom = parseFloat(getComputedStyle(banner).bottom) || 0;
+    document.documentElement.style.setProperty(
+      '--cookie-banner-space',
+      `${Math.ceil(banner.offsetHeight + bottom)}px`
+    );
+  };
+  update();
+  document.body.classList.add('has-cookie-banner');
+  if ('ResizeObserver' in window) {
+    bannerResizeObserver = new ResizeObserver(update);
+    bannerResizeObserver.observe(banner);
+  }
 }
 
-function showBanner(analytics) {
+function hideBanner() {
+  document.querySelector('#cookieBanner')?.remove();
+  bannerResizeObserver?.disconnect();
+  bannerResizeObserver = null;
+  document.body.classList.remove('has-cookie-banner');
+  document.documentElement.style.removeProperty('--cookie-banner-space');
+
+  if (bannerOpener && document.contains(bannerOpener)) {
+    bannerOpener.focus();
+  }
+  bannerOpener = null;
+}
+
+function showBanner(analytics, opener = null) {
   if (document.querySelector('#cookieBanner')) return;
+  bannerOpener = opener;
 
   const banner = document.createElement('div');
   banner.id = 'cookieBanner';
@@ -65,8 +97,7 @@ function showBanner(analytics) {
   banner.setAttribute('aria-label', 'Aviso de cookies');
   banner.innerHTML = `
     <p class="cookie-banner-text">
-      Este site utiliza cookies de análise (Google Analytics e Microsoft Clarity) para entender como a página é usada e melhorá-la.
-      Eles só são ativados com a sua autorização.
+      Cookies de análise (Google Analytics e Microsoft Clarity) ajudam a melhorar este site e só são ativados com a sua autorização.
       <a href="${POLICY_URL}">Política de Privacidade</a>
     </p>
     <div class="cookie-banner-actions">
@@ -93,6 +124,12 @@ function showBanner(analytics) {
   });
 
   document.body.appendChild(banner);
+  reserveBannerSpace(banner);
+
+  // Aberto pelo link de preferências: o foco vai para o aviso (teclado e leitor de tela)
+  if (opener) {
+    banner.querySelector('[data-cookie-choice]')?.focus();
+  }
 }
 
 export function initConsent({ analytics }) {
@@ -105,8 +142,9 @@ export function initConsent({ analytics }) {
   }
 
   document.addEventListener('click', (event) => {
-    if (!event.target.closest('[data-cookie-prefs]')) return;
+    const prefsLink = event.target.closest('[data-cookie-prefs]');
+    if (!prefsLink) return;
     event.preventDefault();
-    showBanner(analytics);
+    showBanner(analytics, prefsLink);
   });
 }
