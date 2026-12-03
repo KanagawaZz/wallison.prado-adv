@@ -110,12 +110,22 @@
     gap: 1.5rem;
   }
 
+  /* Bloco de texto (máx. 590px) no mesmo eixo do retrato: sem isto ele ficava encostado à esquerda */
+  .hero-copy {
+    margin-inline: auto;
+  }
+
   .hero-lead {
     margin-inline: auto;
     max-width: 620px;
   }
 
   .hero-actions {
+    justify-content: center;
+  }
+
+  /* O link ocupa a linha inteira (flex-basis 100%): centraliza o conteúdo dentro dela */
+  .hero-oab-link {
     justify-content: center;
   }
 
@@ -134,11 +144,6 @@
     margin-inline: auto;
   }
 
-  .steps-grid {
-    grid-template-columns: repeat(3, 1fr);
-    gap: 1rem;
-  }
-
   .about-top-grid {
     grid-template-columns: 1fr;
     gap: 2.5rem;
@@ -155,8 +160,7 @@
     gap: 16px;
   }
 
-  .steps-action-bar,
-.faq-support-box {
+  .faq-support-box {
     flex-direction: column;
     text-align: center;
     gap: 1.5rem;
@@ -245,7 +249,7 @@
 
   /* ========================================================================
      ORDEM DAS SEÇÕES NO MOBILE (REGRA 2)
-     1. Hero -> 2. Atuação -> 3. Como funciona -> 4. Sobre -> 5. Dúvidas -> 6. Contato
+     1. Hero -> 2. Atuação -> 3. Sobre -> 4. Dúvidas -> 5. Contato
      ======================================================================== */
   main {
     display: flex;
@@ -255,10 +259,9 @@
   #inicio { order: 1; }
   #destaques { order: 2; }
   #atuacao { order: 3; }
-  #como-funciona { order: 4; }
-  #sobre { order: 5; }
-  #duvidas { order: 6; }
-  #contato { order: 7; }
+  #sobre { order: 4; }
+  #duvidas { order: 5; }
+  #contato { order: 6; }
 
   /* ========================================================================
      CABEÇALHO MOBILE ENXUTO
@@ -696,80 +699,6 @@
     align-items: center;
     gap: 4px;
     text-decoration: none;
-  }
-
-  /* ========================================================================
-     3. "COMO FUNCIONA" — 3 PASSOS COMPACTOS (HORIZONTAL ROW)
-     ======================================================================== */
-  .steps-section {
-    padding-block: 1.75rem;
-  }
-
-  .steps-container {
-    margin-bottom: 0;
-  }
-
-  .steps-grid {
-    display: flex !important;
-    flex-direction: column !important;
-    gap: 8px !important;
-    width: 100% !important;
-  }
-
-  .step-card {
-    padding: 10px 12px !important;
-    border-radius: 8px !important;
-    background: #0B1B33 !important;
-    border: 1px solid rgba(255, 255, 255, 0.08) !important;
-    display: flex !important;
-    flex-direction: row !important;
-    align-items: flex-start !important;
-    gap: 10px !important;
-  }
-
-  .step-card-header {
-    margin-bottom: 0 !important;
-  }
-
-  .step-badge {
-    width: 28px !important;
-    height: 28px !important;
-    min-width: 28px !important;
-    border-radius: 6px !important;
-    font-size: 0.82rem !important;
-    font-weight: 700 !important;
-    display: flex !important;
-    align-items: center !important;
-    justify-content: center !important;
-    margin-bottom: 0 !important;
-    background: rgba(220, 164, 44, 0.15) !important;
-    color: #FCE28A !important;
-    -webkit-text-fill-color: #FCE28A !important;
-    border: 1px solid rgba(220, 164, 44, 0.35) !important;
-    box-shadow: none !important;
-  }
-
-  .step-content {
-    flex: 1;
-    display: flex;
-    flex-direction: column;
-    gap: 2px;
-    text-align: left;
-  }
-
-  .step-card .step-title {
-    font-size: 0.9rem !important;
-    font-weight: 600 !important;
-    color: #FFFFFF !important;
-    margin: 0 !important;
-    line-height: 1.25 !important;
-  }
-
-  .step-card .step-description {
-    font-size: 0.76rem !important;
-    line-height: 1.35 !important;
-    color: #9FB2C8 !important;
-    margin: 0 !important;
   }
 
   /* ========================================================================

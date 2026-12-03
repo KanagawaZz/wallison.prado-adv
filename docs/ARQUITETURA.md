@@ -20,7 +20,6 @@ A página foi pensada para manter o projeto fácil de evoluir, sem espalhar text
 - `navigation.js`: menu principal
 - `practiceAreas.js`: áreas de atuação
 - `audience.js`: público alvo
-- `steps.js`: processo inicial
 - `faq.js`: dúvidas frequentes
 - `contactChecklist.js`: checklist da conversa inicial
 

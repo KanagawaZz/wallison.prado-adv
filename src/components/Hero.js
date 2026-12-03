@@ -34,8 +34,9 @@ export function Hero({ lawyer, siteConfig }) {
               <span class="hero-gold-label">ATENDIMENTO ONLINE EM TODO O MATO GROSSO</span>
             </div>
 
+            <!-- &nbsp; mantém "servidores públicos" juntos: no desktop quebra em "Advocacia para / servidores públicos" -->
             <h1 class="hero-title" id="heroMainTitle">
-              Advocacia para servidores públicos de Mato Grosso
+              Advocacia para servidores&nbsp;públicos
             </h1>
 
             <p class="hero-lead" id="heroLeadText">
@@ -152,16 +153,42 @@ export function Hero({ lawyer, siteConfig }) {
                 </svg>
               </div>
 
-              <!-- Retrato do Dr. Wallison Prado com Iluminação de Cinema -->
+              <!-- Retrato do Dr. Wallison Prado com Iluminação de Cinema
+                   Até 992px o card vira miniatura (100–168px): recorte de cabeça e ombros.
+                   Acima disso: plano médio com o gesto de abotoar o paletó. Ambos na proporção 0,86 do card. -->
               <div class="hero-portrait-card" id="heroPortraitCard">
-                <img
-                  src="/images/wallison-prado-hero.jpg"
-                  alt="Dr. Wallison Prado, advogado"
-                  class="hero-portrait-image"
-                  width="860"
-                  height="1000"
-                  loading="eager"
-                />
+                <picture class="hero-portrait-picture">
+                  <source
+                    type="image/avif"
+                    media="(max-width: 992px)"
+                    srcset="/images/wallison-prado-hero-mobile-240.avif 240w, /images/wallison-prado-hero-mobile-400.avif 400w"
+                    sizes="(max-width: 768px) 100px, 170px"
+                  />
+                  <source
+                    type="image/webp"
+                    media="(max-width: 992px)"
+                    srcset="/images/wallison-prado-hero-mobile-240.webp 240w, /images/wallison-prado-hero-mobile-400.webp 400w"
+                    sizes="(max-width: 768px) 100px, 170px"
+                  />
+                  <source
+                    type="image/avif"
+                    srcset="/images/wallison-prado-hero-desktop-520.avif 520w, /images/wallison-prado-hero-desktop-960.avif 960w"
+                    sizes="380px"
+                  />
+                  <source
+                    type="image/webp"
+                    srcset="/images/wallison-prado-hero-desktop-520.webp 520w, /images/wallison-prado-hero-desktop-960.webp 960w"
+                    sizes="380px"
+                  />
+                  <img
+                    src="/images/wallison-prado-hero-desktop-960.jpg"
+                    alt="Dr. Wallison Prado, advogado"
+                    class="hero-portrait-image"
+                    width="960"
+                    height="1116"
+                    loading="eager"
+                  />
+                </picture>
               </div>
 
               <!-- Nome da abertura -->

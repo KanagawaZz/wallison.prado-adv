@@ -59,8 +59,13 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
     
-    <!-- Preload da foto principal do Hero -->
-    <link rel="preload" as="image" href="/images/wallison-prado-hero.jpg" />
+    <!-- Preload da foto principal do Hero (mesmo recorte/tamanhos do <picture> em Hero.js) -->
+    <link rel="preload" as="image" type="image/avif" media="(max-width: 992px)"
+      imagesrcset="/images/wallison-prado-hero-mobile-240.avif 240w, /images/wallison-prado-hero-mobile-400.avif 400w"
+      imagesizes="(max-width: 768px) 100px, 170px" />
+    <link rel="preload" as="image" type="image/avif" media="(min-width: 993px)"
+      imagesrcset="/images/wallison-prado-hero-desktop-520.avif 520w, /images/wallison-prado-hero-desktop-960.avif 960w"
+      imagesizes="380px" />
 
     <!-- Estilos Globais -->
     <link rel="stylesheet" href="/src/styles/variables.css" />

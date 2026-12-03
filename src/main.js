@@ -3,7 +3,6 @@ import { Hero } from './components/Hero.js';
 import { TrustBar } from './components/TrustBar.js';
 import { About } from './components/About.js';
 import { PracticeAreas } from './components/PracticeAreas.js';
-import { HowItWorks } from './components/HowItWorks.js';
 import { FAQ } from './components/FAQ.js';
 import { FinalCTA } from './components/FinalCTA.js';
 import { Footer } from './components/Footer.js';
@@ -14,7 +13,6 @@ import { siteConfig } from './data/siteConfig.js';
 import { navigation } from './data/navigation.js';
 import { trustBadges } from './data/trustBadges.js';
 import { practiceAreas } from './data/practiceAreas.js';
-import { steps } from './data/steps.js';
 import { faq } from './data/faq.js';
 
 import { applySeo } from './utils/seo.js';
@@ -28,7 +26,7 @@ applySeo(siteConfig, lawyer);
 
 const app = document.querySelector('#app');
 
-// Ordem estrita: Hero → TrustBar → About → PracticeAreas → HowItWorks → FAQ → FinalCTA → Footer
+// Ordem estrita: Hero → TrustBar → About → PracticeAreas → FAQ → FinalCTA → Footer
 app.innerHTML = `
   ${Header({ navigation, siteConfig, lawyer })}
   <main>
@@ -36,7 +34,6 @@ app.innerHTML = `
     ${TrustBar({ trustBadges })}
     ${About({ lawyer, siteConfig })}
     ${PracticeAreas({ practiceAreas, siteConfig })}
-    ${HowItWorks({ steps, siteConfig })}
     ${FAQ({ faq, siteConfig })}
     ${FinalCTA({ siteConfig, lawyer })}
   </main>

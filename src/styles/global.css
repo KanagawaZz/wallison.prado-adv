@@ -712,6 +712,7 @@ p {
   display: inline-flex;
   align-items: center;
   gap: 6px;
+  min-height: 24px; /* alvo de toque mínimo (WCAG 2.5.8) */
   font-family: var(--font-body);
   font-size: 0.8rem;
   letter-spacing: 0.02em;
@@ -939,6 +940,13 @@ p {
     0 0 0 1px rgba(250, 247, 240, 0.35),
     0 32px 75px -15px rgba(0, 0, 0, 0.9), 
     0 0 45px rgba(244, 239, 230, 0.22);
+}
+
+/* <picture> do retrato: ocupa o card inteiro para a imagem preencher a moldura */
+.hero-portrait-picture {
+  display: block;
+  width: 100%;
+  height: 100%;
 }
 
 .hero-portrait-image {
@@ -1353,6 +1361,7 @@ p {
   display: inline-flex;
   align-items: center;
   gap: 8px;
+  min-height: 24px; /* alvo de toque mínimo (WCAG 2.5.8) */
   font-family: var(--font-body);
   font-size: 14px;
   font-weight: 600;
@@ -1370,187 +1379,6 @@ p {
 /* ==========================================================================
    MITOS E VERDADES (SEÇÃO PRÓPRIA DE SEGURANÇA JURÍDICA)
    ========================================================================== */
-
-/* ==========================================================================
-   COMO FUNCIONA O ATENDIMENTO
-   ========================================================================== */
-
-.steps-section {
-  background: linear-gradient(180deg, #FAF8F4 0%, #F5F1E8 100%);
-  border-top: 1px solid rgba(184, 142, 60, 0.22);
-  border-bottom: 1px solid rgba(184, 142, 60, 0.22);
-  position: relative;
-}
-
-.steps-section .section-header h2 {
-  color: #0B1B33;
-}
-
-.steps-section .section-subheading {
-  color: #475A70;
-}
-
-.steps-section .eyebrow-chip {
-  color: var(--color-light-gold);
-  background: var(--color-light-gold-metallic);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
-  filter: drop-shadow(0 1px 1px rgba(255, 255, 255, 0.75));
-}
-
-.steps-section .eyebrow-chip::before {
-  background: linear-gradient(90deg, #876016 0%, #C2963A 100%);
-  box-shadow: none;
-}
-
-.steps-container {
-  position: relative;
-  margin-bottom: 3.5rem;
-}
-
-.steps-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 1.75rem;
-}
-
-.step-card {
-  background: #FFFFFF;
-  border: 1px solid rgba(184, 139, 46, 0.25);
-  border-radius: var(--radius-lg);
-  padding: 2.2rem 1.85rem;
-  box-shadow: 0 6px 20px -4px rgba(11, 27, 51, 0.05);
-  display: flex;
-  flex-direction: column;
-  transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
-  backface-visibility: hidden;
-  transform: translateZ(0);
-}
-
-.step-card:hover {
-  transform: translateY(-4px) translateZ(0);
-  box-shadow: 0 16px 36px -8px rgba(11, 27, 51, 0.12);
-  border-color: rgba(184, 139, 46, 0.60);
-}
-
-.step-card-header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  margin-bottom: 1.5rem;
-}
-
-.step-badge {
-  width: 52px;
-  height: 52px;
-  border-radius: 12px;
-  /* Selo marinho sólido com número dourado claro (11:1); o ouro recortado no texto sumia no card branco */
-  background: linear-gradient(135deg, #0B1B33 0%, #162F46 100%);
-  color: #F2CD6B;
-  -webkit-text-fill-color: #F2CD6B;
-  border: 1px solid rgba(229, 195, 120, 0.45);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-family: var(--font-display);
-  font-size: 1.5rem;
-  font-weight: 700;
-  box-shadow: 0 6px 16px rgba(11, 27, 51, 0.18), 0 0 14px rgba(229, 195, 120, 0.25);
-}
-
-.step-highlight-pill {
-  font-size: 0.75rem;
-  font-weight: 600;
-  padding: 0.25rem 0.75rem;
-  border-radius: var(--radius-pill);
-  background: rgba(184, 139, 46, 0.14);
-  color: var(--color-light-gold);
-  border: 1px solid rgba(184, 139, 46, 0.32);
-}
-
-.step-title {
-  font-size: 1.45rem;
-  color: #0B1B33;
-  margin-bottom: 0.4rem;
-  line-height: 1.2;
-}
-
-.step-subtitle {
-  font-size: 0.88rem;
-  font-weight: 600;
-  color: var(--color-light-gold);
-  background: var(--color-light-gold-metallic);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
-  margin-bottom: 1rem;
-}
-
-.step-description {
-  font-size: 0.94rem;
-  color: #475A70;
-  line-height: 1.6;
-  margin-bottom: 1.5rem;
-}
-
-.step-footer-indicator {
-  margin-top: auto;
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-  font-size: 0.78rem;
-  font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-  color: #64748B;
-}
-
-.step-mini-dot {
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: #8C6820;
-}
-
-.steps-action-bar {
-  background: #FFFFFF;
-  border: 1px solid rgba(184, 142, 60, 0.25);
-  border-radius: var(--radius-lg);
-  padding: 1.8rem 2.2rem;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 2rem;
-  box-shadow: 0 10px 30px -8px rgba(11, 27, 51, 0.06);
-}
-
-.badge-live-reply {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.45rem;
-  font-size: 0.82rem;
-  font-weight: 700;
-  color: #8C6820;
-  margin-bottom: 0.35rem;
-}
-
-.action-info strong {
-  display: block;
-  font-size: 1.15rem;
-  color: #0B1B33;
-}
-
-.steps-action-bar .button-outline {
-  border-color: rgba(11, 27, 51, 0.35);
-  color: #0B1B33;
-}
-
-.steps-action-bar .button-outline:hover {
-  background: #0B1B33;
-  color: #FFFFFF;
-  border-color: #0B1B33;
-}
 
 /* ==========================================================================
    PILAR INSTITUCIONAL & ESCULTURA DE TÊMIS (BALANÇA E ESPADA)
@@ -2377,6 +2205,13 @@ p {
   color: #a7bbcb;
   text-decoration: underline;
   text-underline-offset: 2px;
+}
+
+/* Alvo de toque mínimo (WCAG 2.5.8) sem mudar a aparência: o texto fica centralizado na altura */
+.footer-legal-links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
 }
 
 .footer-legal-links a:hover,
