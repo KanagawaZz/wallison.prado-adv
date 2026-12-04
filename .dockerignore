@@ -1,0 +1,19 @@
+# Só o necessário para o build entra na imagem
+.git
+.gitignore
+node_modules
+dist
+docs
+*.md
+.vscode
+.idea
+.claude
+screenshots
+reference_site
+Dockerfile
+docker-compose.yml
+.dockerignore
+
+# Variáveis vêm só dos build args (aba Environment do Dokploy), nunca do .env do repositório
+.env
+.env.*

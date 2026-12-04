@@ -23,6 +23,10 @@ npm run dev
 npm run build
 ```
 
+## Deploy na VPS (Dokploy)
+
+Docker Compose com Nginx: passo a passo em [DEPLOY-DOKPLOY.md](DEPLOY-DOKPLOY.md).
+
 ## Observações
 
 Os dados ainda não confirmados foram mantidos como campos editáveis em `src/data/`, permitindo a substituição posterior sem mexer na arquitetura da interface.

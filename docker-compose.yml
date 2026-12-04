@@ -1,0 +1,29 @@
+# Deploy no Dokploy (serviço do tipo "Docker Compose"). Passo a passo: docs/DEPLOY-DOKPLOY.md
+# Domínio e HTTPS são configurados na aba Domains do Dokploy (serviço "web", porta 8080):
+# ele mesmo adiciona as labels do Traefik e a rede dokploy-network a este serviço.
+services:
+  web:
+    build:
+      context: .
+      args:
+        # Endereço público definitivo, sem barra no final (aba Environment do Dokploy)
+        VITE_SITE_URL: ${VITE_SITE_URL:?Defina VITE_SITE_URL na aba Environment do Dokploy}
+        # Monitoramento de tráfego: opcional, desativado se vazio
+        VITE_SMT_URL: ${VITE_SMT_URL:-}
+        VITE_SMT_SITE_KEY: ${VITE_SMT_SITE_KEY:-}
+    restart: unless-stopped
+    # Só na rede interna: quem recebe o tráfego externo é o Traefik do Dokploy
+    expose:
+      - "8080"
+    healthcheck:
+      test: ["CMD", "wget", "-q", "--spider", "http://127.0.0.1:8080/healthz"]
+      interval: 30s
+      timeout: 3s
+      retries: 3
+      start_period: 10s
+      start_interval: 2s
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
