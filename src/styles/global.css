@@ -618,7 +618,7 @@ p {
 
 .hero-grid {
   display: grid;
-  grid-template-columns: 1.15fr 0.85fr;
+  grid-template-columns: 1.05fr 0.95fr; /* coluna do retrato mais larga: foto com mais presença */
   align-items: center;
   gap: clamp(48px, 6vw, 88px);
   position: relative;
@@ -629,44 +629,6 @@ p {
 /* Coluna Esquerda: Texto e Conversão (Vem da esquerda -80px) */
 .hero-copy {
   max-width: 590px;
-}
-
-.hero-label-wrap {
-  display: inline-flex;
-  align-items: center;
-  gap: 12px;
-  margin-bottom: var(--space-16);
-}
-.hero-label-wrap::after {
-  content: "";
-  display: inline-block;
-  width: 32px;
-  height: 1.5px;
-  background: linear-gradient(90deg, #FCE28A 0%, #B38116 100%);
-  box-shadow: 0 0 8px rgba(220, 164, 44, 0.5);
-  margin-left: 12px;
-}
-
-.hero-eyebrow-line {
-  display: inline-block;
-  width: 32px;
-  height: 1.5px;
-  background: linear-gradient(90deg, #B38116 0%, #FCE28A 100%);
-  box-shadow: 0 0 8px rgba(220, 164, 44, 0.5);
-}
-
-.hero-gold-label {
-  color: var(--color-accent);
-  background: var(--gold-metallic-gradient);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
-  font-family: var(--font-body);
-  font-size: 12px;
-  font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.2em;
-  filter: drop-shadow(0 0 10px rgba(229, 195, 120, 0.3));
 }
 
 /* Título Cormorant 500 para títulos grandes (Regra 4) */
@@ -697,7 +659,6 @@ p {
   flex-wrap: wrap;
   align-items: center;
   gap: var(--space-16);
-  margin-bottom: var(--space-48);
 }
 
 .hero-btn-main {
@@ -867,8 +828,8 @@ p {
 .hero-portrait-card {
   position: relative;
   z-index: 4;
-  width: 84%;
-  aspect-ratio: 0.86;
+  width: 86%;
+  aspect-ratio: 0.82; /* mesma proporção do recorte desktop (664x810) */
   border-radius: 14px;
   overflow: hidden;
   border: 1.5px solid rgba(244, 239, 230, 0.65);
@@ -973,15 +934,6 @@ p {
    Curva nobre de alta grife: cubic-bezier(0.16, 1, 0.3, 1)
    ========================================================================== */
 
-.hero-section.hero-intro-running .hero-eyebrow-line {
-  transform-origin: left center;
-  animation: hero-line-cinematic 1.2s cubic-bezier(0.16, 1, 0.3, 1) 0.2s both;
-}
-
-.hero-section.hero-intro-running .hero-gold-label {
-  animation: hero-fade-cinematic 1.4s cubic-bezier(0.16, 1, 0.3, 1) 0.4s both;
-}
-
 .hero-section.hero-intro-running .hero-title {
   animation: hero-title-cinematic 1.8s cubic-bezier(0.16, 1, 0.3, 1) 0.7s both;
 }
@@ -1007,28 +959,6 @@ p {
 }
 
 /* Keyframes da Sequência Cinematográfica (<= 2s) */
-@keyframes hero-line-cinematic {
-  0% {
-    transform: scaleX(0);
-    opacity: 0;
-  }
-  100% {
-    transform: scaleX(1);
-    opacity: 1;
-  }
-}
-
-@keyframes hero-fade-cinematic {
-  0% {
-    opacity: 0;
-    transform: translateY(6px);
-  }
-  100% {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
 @keyframes hero-title-cinematic {
   0% {
     opacity: 0;
@@ -1096,15 +1026,11 @@ p {
 }
 
 /* Estado Final / Skip Rápido / Acessibilidade */
-.hero-section.hero-stage-ready .hero-eyebrow-line,
-.hero-section.hero-stage-ready .hero-gold-label,
 .hero-section.hero-stage-ready .hero-title,
 .hero-section.hero-stage-ready .hero-lead,
 .hero-section.hero-stage-ready .hero-actions,
 .hero-section.hero-stage-ready .hero-trust-row,
 .hero-section.hero-stage-ready .hero-portrait-card,
-.hero-section.hero-skip-fast .hero-eyebrow-line,
-.hero-section.hero-skip-fast .hero-gold-label,
 .hero-section.hero-skip-fast .hero-title,
 .hero-section.hero-skip-fast .hero-lead,
 .hero-section.hero-skip-fast .hero-actions,

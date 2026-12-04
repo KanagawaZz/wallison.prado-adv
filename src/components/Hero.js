@@ -29,11 +29,6 @@ export function Hero({ lawyer, siteConfig }) {
               <strong class="hero-mobile-name">Dr. Wallison Prado</strong>
             </div>
 
-            <div class="hero-label-wrap">
-              <span class="hero-eyebrow-line" aria-hidden="true"></span>
-              <span class="hero-gold-label">ATENDIMENTO ONLINE EM TODO O MATO GROSSO</span>
-            </div>
-
             <!-- &nbsp; mantém "servidores públicos" juntos: no desktop quebra em "Advocacia para / servidores públicos" -->
             <h1 class="hero-title" id="heroMainTitle">
               Advocacia para servidores&nbsp;públicos
@@ -154,38 +149,38 @@ export function Hero({ lawyer, siteConfig }) {
               </div>
 
               <!-- Retrato do Dr. Wallison Prado com Iluminação de Cinema
-                   Até 992px o card vira miniatura (100–168px): recorte de cabeça e ombros.
-                   Acima disso: plano médio com o gesto de abotoar o paletó. Ambos na proporção 0,86 do card. -->
+                   Até 992px o card vira miniatura (120–205px): recorte de cabeça e ombros, proporção 0,86.
+                   Acima disso: rosto e tronco, proporção 0,82 do card. -->
               <div class="hero-portrait-card" id="heroPortraitCard">
                 <picture class="hero-portrait-picture">
                   <source
                     type="image/avif"
                     media="(max-width: 992px)"
-                    srcset="/images/wallison-prado-hero-mobile-240.avif 240w, /images/wallison-prado-hero-mobile-400.avif 400w"
-                    sizes="(max-width: 768px) 100px, 170px"
+                    srcset="/images/wallison-prado-retrato-mobile-240.avif 240w, /images/wallison-prado-retrato-mobile-400.avif 400w"
+                    sizes="(max-width: 768px) 120px, 205px"
                   />
                   <source
                     type="image/webp"
                     media="(max-width: 992px)"
-                    srcset="/images/wallison-prado-hero-mobile-240.webp 240w, /images/wallison-prado-hero-mobile-400.webp 400w"
-                    sizes="(max-width: 768px) 100px, 170px"
+                    srcset="/images/wallison-prado-retrato-mobile-240.webp 240w, /images/wallison-prado-retrato-mobile-400.webp 400w"
+                    sizes="(max-width: 768px) 120px, 205px"
                   />
                   <source
                     type="image/avif"
-                    srcset="/images/wallison-prado-hero-desktop-520.avif 520w, /images/wallison-prado-hero-desktop-960.avif 960w"
-                    sizes="380px"
+                    srcset="/images/wallison-prado-retrato-desktop-520.avif 520w, /images/wallison-prado-retrato-desktop-664.avif 664w"
+                    sizes="410px"
                   />
                   <source
                     type="image/webp"
-                    srcset="/images/wallison-prado-hero-desktop-520.webp 520w, /images/wallison-prado-hero-desktop-960.webp 960w"
-                    sizes="380px"
+                    srcset="/images/wallison-prado-retrato-desktop-520.webp 520w, /images/wallison-prado-retrato-desktop-664.webp 664w"
+                    sizes="410px"
                   />
                   <img
-                    src="/images/wallison-prado-hero-desktop-960.jpg"
+                    src="/images/wallison-prado-retrato-desktop-664.jpg"
                     alt="Dr. Wallison Prado, advogado"
                     class="hero-portrait-image"
-                    width="960"
-                    height="1116"
+                    width="664"
+                    height="810"
                     loading="eager"
                   />
                 </picture>

@@ -140,8 +140,13 @@
   }
 
   .hero-stage-composition {
-    max-width: 200px;
+    max-width: 240px;
     margin-inline: auto;
+  }
+
+  /* Recorte de cabeça e ombros (proporção 0,86) */
+  .hero-portrait-card {
+    aspect-ratio: 0.86;
   }
 
   .about-top-grid {
@@ -357,12 +362,12 @@
     justify-content: center;
   }
 
-  /* Palco Visual de ~145px com Losango Proporcional */
+  /* Palco Visual de ~172px com Losango Proporcional */
   .hero-stage-composition {
-    width: 145px;
-    height: 145px;
-    max-width: 145px;
-    max-height: 145px;
+    width: 172px;
+    height: 172px;
+    max-width: 172px;
+    max-height: 172px;
     aspect-ratio: 1;
     margin: 0 auto;
     position: relative;
@@ -372,8 +377,8 @@
   }
 
   .hero-portrait-card {
-    width: 100px;
-    height: 116px;
+    width: 120px;
+    height: 140px;
     aspect-ratio: 0.86;
     border-radius: 12px;
     border: 1.5px solid rgba(244, 239, 230, 0.7);
@@ -437,7 +442,7 @@
     flex-direction: column;
     align-items: center;
     gap: 2px;
-    margin-bottom: 2px;
+    margin-bottom: 8px; /* separa a identificação (foto + nome) da proposta logo abaixo */
   }
 
   .hero-mobile-name {
