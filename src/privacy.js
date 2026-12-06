@@ -57,7 +57,7 @@ document.querySelector('#privacy').innerHTML = `
     <h3>Dados técnicos (sem cookies)</h3>
     <p>
       O <strong>Cloudflare Web Analytics</strong> conta visitas de forma agregada, sem cookies e sem identificar
-      você. A empresa de hospedagem (<strong>Vercel</strong>) registra dados técnicos de acesso, como endereço IP
+      você. O servidor que hospeda o site registra dados técnicos de acesso, como endereço IP
       e navegador, para segurança e funcionamento do site.
     </p>
 
@@ -102,7 +102,7 @@ document.querySelector('#privacy').innerHTML = `
       <li>Google (Google Analytics);</li>
       <li>Microsoft (Microsoft Clarity);</li>
       <li>Cloudflare (estatísticas sem cookies);</li>
-      <li>Vercel (hospedagem do site);</li>
+      <li>Provedor do servidor que hospeda o site;</li>
       <li>Meta (WhatsApp), quando você inicia uma conversa por esse canal.</li>
     </ul>
     <p>
