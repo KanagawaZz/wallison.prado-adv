@@ -184,6 +184,28 @@
    Zero corte lateral (overflow-x corrigido), sem repetições cansativas
    ========================================================================== */
 @media (max-width: 768px) {
+  /* O conteúdo do hero não espera o filme nem o JavaScript para aparecer. */
+  .hero-section.hero-video-wait .hero-grid {
+    opacity: 1;
+    visibility: visible;
+    transition: none;
+  }
+
+  .hero-video-layer {
+    display: none;
+  }
+
+  #inicio.hero-video-wait ~ #destaques {
+    opacity: 1;
+  }
+
+  #inicio [data-reveal] {
+    opacity: 1 !important;
+    visibility: visible !important;
+    transform: none !important;
+    filter: none !important;
+  }
+
   /* Blindagem contra rolagem lateral e margens */
   html, body {
     overflow-x: hidden !important;
@@ -614,13 +636,13 @@
   }
 
   .practice-card {
-    padding: 10px 12px !important;
+    padding: 14px 16px !important;
     border-radius: 8px !important;
     background: #0B1B33 !important;
     border: 1px solid rgba(220, 164, 44, 0.25) !important;
     display: flex !important;
     flex-direction: column !important;
-    gap: 4px !important;
+    gap: 8px !important;
   }
 
   .practice-card-header {
@@ -637,7 +659,7 @@
   }
 
   .practice-card-label {
-    font-size: 0.68rem;
+    font-size: 0.74rem;
     line-height: 1;
     text-transform: uppercase;
     letter-spacing: 0.05em;
@@ -668,7 +690,7 @@
   }
 
   .practice-card-title {
-    font-size: 0.92rem !important;
+    font-size: 1rem !important;
     font-weight: 600 !important;
     color: #FFFFFF !important;
     margin: 0 !important;
@@ -676,15 +698,15 @@
   }
 
   .practice-card-subtitle {
-    font-size: 0.78rem !important;
-    line-height: 1.35 !important;
+    font-size: 0.9rem !important;
+    line-height: 1.45 !important;
     color: #FCE28A !important;
     margin: 0 !important;
   }
 
   .practice-card-description {
-    font-size: 0.74rem !important;
-    line-height: 1.35 !important;
+    font-size: 0.9rem !important;
+    line-height: 1.55 !important;
     color: #9FB2C8 !important;
     margin: 0 !important;
   }
@@ -697,7 +719,7 @@
   }
 
   .practice-card-link {
-    font-size: 0.76rem !important;
+    font-size: 0.85rem !important;
     font-weight: 600;
     color: var(--color-accent);
     display: inline-flex;

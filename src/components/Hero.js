@@ -11,7 +11,7 @@ export function Hero({ lawyer, siteConfig }) {
           src="/videos/hero-film.mp4"
           muted
           playsinline
-          preload="auto"
+          preload="none"
           disablepictureinpicture
         ></video>
         <div class="hero-video-overlay"></div>

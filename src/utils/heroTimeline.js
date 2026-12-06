@@ -25,7 +25,20 @@ export function initHeroTimeline() {
 
   const isMobile = window.matchMedia('(max-width: 768px)').matches;
   const isReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const alreadySeen = sessionStorage.getItem('wp_hero_seen') === 'true';
+  // No celular e para quem prefere movimento reduzido, conteúdo e header ficam
+  // disponíveis imediatamente; o filme é decorativo e não deve atrasar a página.
+  if (isMobile || isReducedMotion) {
+    heroSection.classList.remove('hero-video-wait', 'hero-has-video', 'hero-intro-active');
+    heroSection.classList.add('hero-stage-ready');
+    header?.classList.remove('header-intro-hidden');
+    if (video) {
+      video.pause();
+      video.removeAttribute('src');
+      video.preload = 'none';
+      video.load();
+    }
+    return;
+  }
 
   let isComplete = false;
   let isRevealed = false;

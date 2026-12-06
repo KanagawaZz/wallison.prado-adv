@@ -20,7 +20,8 @@ export const siteConfig = {
   openingHours: 'Segunda a sexta, das 8h às 18h',
   
   // Definido em .env (VITE_SITE_URL)
-  baseUrl: import.meta.env.VITE_SITE_URL,
+  // Optional env makes this module safe to import in the Node-side HTML prerenderer.
+  baseUrl: import.meta.env?.VITE_SITE_URL || '',
   description: 'Orientação e defesa de servidores estaduais, municipais e federais em PAD, progressões, adicionais e licença-prêmio. Atendimento online em todo o Mato Grosso.',
 
   // LGPD: controlador dos dados e canal para pedidos do titular (usados na Política de Privacidade)
