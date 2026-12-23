@@ -51,6 +51,10 @@ export function Footer({ siteConfig }) {
               ${Icon({ name: 'instagram', size: 16 })}
               <span>Instagram</span>
             </a>
+            <a href="${siteConfig.googleReviewLink}" target="_blank" rel="noopener noreferrer" class="footer-contact-link">
+              ${Icon({ name: 'externalLink', size: 16 })}
+              <span>Avaliar no Google</span>
+            </a>
           </div>
         </div>
       </div>
